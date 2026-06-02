@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veloce Rentals | Premium Scenario-Based Car Rental</title>
+    
+    <!-- Meta tags for SEO -->
+    <meta name="description" content="Experience premium car rentals with real-time price estimation, live booking widgets, a persistent rental dashboard, and interactive chatbot assistance.">
+    <meta name="keywords" content="car rental, sports cars, SUVs, electric vehicles, Veloce, dynamic booking, luxury car hire">
+    <meta name="author" content="Veloce Rentals">
+
+    <!-- CSS stylesheet link -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Ambient Glowing Effects in Background -->
+    <div class="ambient-glow glow-indigo"></div>
+    <div class="ambient-glow glow-cyan"></div>
+
+    <!-- Navigation Header -->
+    <header class="navbar scrolled" id="main-navbar">
+        <div class="container flex-between" style="height: 100%;">
+            <a href="#" class="nav-logo" id="nav-logo">
+                <i data-lucide="zap"></i><span>VELOCE</span> RENTALS
+            </a>
+            
+            <nav class="nav-links" id="nav-menu">
+                <a href="#hero" class="active" onclick="navigateToSection('hero')">Home</a>
+                <a href="#fleet" onclick="navigateToSection('fleet')">Our Fleet</a>
+                <a href="#dashboard" onclick="navigateToSection('dashboard')">My Dashboard</a>
+                <a href="#reviews" onclick="navigateToSection('reviews')">Reviews</a>
+            </nav>
+            
+            <div class="nav-actions">
+                <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Dark/Light Mode">
+                    <i data-lucide="sun" class="sun-icon" style="display: block;"></i>
+                    <i data-lucide="moon" class="moon-icon" style="display: none;"></i>
+                </button>
+                <a href="#dashboard" class="btn btn-secondary btn-badge" onclick="navigateToSection('dashboard')">
+                    <i data-lucide="user"></i>
+                    <span>Dashboard</span>
+                    <span class="badge-count" id="nav-booking-badge">0</span>
+                </a>
+                <button class="menu-toggle" id="mobile-menu-toggle" aria-label="Toggle mobile menu">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero-section" id="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="live-badge" style="margin-bottom: 20px;">
+                        <span class="pulse-dot"></span> Real-time Fleet Status: Available
+                    </div>
+                    <h1>Ride the <span>Future</span> of Luxury Travel</h1>
+                    <p>Unlock access to a world-class fleet of electric, sports, and luxury vehicles. Rent instantly, track in real-time, and customize your experience with zero hidden fees.</p>
+                    <div class="hero-buttons">
+                        <a href="#fleet" class="btn btn-primary" onclick="navigateToSection('fleet')">Browse Fleet <i data-lucide="arrow-right"></i></a>
+                        <a href="#dashboard" class="btn btn-secondary" onclick="navigateToSection('dashboard')">Track Active Rentals</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <h3 id="stat-cars">450+</h3>
+                            <p>Premium Vehicles</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>99.4%</h3>
+                            <p>Positive Feedback</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3 id="stat-active-rentals">12</h3>
+                            <p>Live Bookings Near You</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-visual">
+                    <div class="hero-car-card glass-panel">
+                        <div class="hero-overlay-tag">
+                            <i data-lucide="award"></i> Hot Pick of the Week
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=1000&auto=format&fit=crop" alt="Featured Porsche sports car" class="car-image" id="featured-hero-img">
+                        <div style="margin-top: 20px; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <h3 style="font-size: 1.4rem;">Porsche GT3 RS</h3>
+                                <p style="font-size: 0.85rem; color: var(--text-muted);">Ultimate performance and control</p>
+                            </div>
+                            <div style="text-align: right;">
+                                <span style="font-size: 1.25rem; font-weight: 800; color: var(--primary);">$299</span>
+                                <span style="font-size: 0.8rem; color: var(--text-muted);">/day</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Booking Finder / Interactive Search -->
+        <section class="quick-booking-bar container">
+            <div class="search-widget glass-panel">
+                <div class="search-grid">
+                    <div class="input-group">
+                        <label><i data-lucide="map-pin"></i> Pick-up Location</label>
+                        <select class="input-field" id="search-pickup-loc">
+                            <option value="airport">International Airport Terminals</option>
+                            <option value="downtown">Downtown Corporate Hub</option>
+                            <option value="beach">Veloce Beach Resort Club</option>
+                            <option value="hotel">Central Station Grand Hotel</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label><i data-lucide="calendar"></i> Pick-up Date</label>
+                        <input type="date" class="input-field" id="search-pickup-date">
+                    </div>
+                    <div class="input-group">
+                        <label><i data-lucide="calendar"></i> Drop-off Date</label>
+                        <input type="date" class="input-field" id="search-dropoff-date">
+                    </div>
+                    <div class="input-group">
+                        <label><i data-lucide="sliders"></i> Car Type</label>
+                        <select class="input-field" id="search-car-type">
+                            <option value="all">All Vehicle Types</option>
+                            <option value="sports">High Performance Sports</option>
+                            <option value="suv">Luxury Spacious SUVs</option>
+                            <option value="electric">Sustainable Electric EV</option>
+                            <option value="luxury">VIP Executive Sedans</option>
+                            <option value="indian">Indian Roads (Common to Luxury)</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" id="btn-quick-search">Search Fleet <i data-lucide="search"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fleet Grid Section -->
+        <section class="section-padding" id="fleet">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Choose Your <span>Signature</span> Ride</h2>
+                    <p>Filter by categories, search dynamically, and review specifications to select the perfect real-time vehicle matched to your scenario.</p>
+                </div>
+
+                <!-- Filters & Controls -->
+                <div class="fleet-controls">
+                    <div class="filter-tabs" id="fleet-category-tabs">
+                        <button class="filter-tab active" data-category="all">All Cars</button>
+                        <button class="filter-tab" data-category="sports">Sports</button>
+                        <button class="filter-tab" data-category="suv">SUV</button>
+                        <button class="filter-tab" data-category="electric">Electric</button>
+                        <button class="filter-tab" data-category="luxury">Luxury</button>
+                        <button class="filter-tab" data-category="indian">Indian Roads</button>
+                    </div>
+
+                    <div style="display: flex; gap: 16px; flex-grow: 1; justify-content: flex-end; width: 100%; max-width: 600px;">
+                        <div class="search-bar">
+                            <i data-lucide="search"></i>
+                            <input type="text" class="input-field" id="fleet-search-input" placeholder="Search by model or brand...">
+                        </div>
+                        <select class="input-field sort-select" id="fleet-sort-select">
+                            <option value="featured">Sort by: Featured</option>
+                            <option value="low-high">Price: Low to High</option>
+                            <option value="high-low">Price: High to Low</option>
+                            <option value="rating">Top Rated</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Cars Card Container Grid -->
+                <div class="grid-3" id="fleet-cards-grid">
+                    <!-- Cards will be populated dynamically from app.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Multi-Step Booking Wizard Modal -->
+        <div class="booking-overlay" id="booking-modal-overlay">
+            <div class="booking-modal glass-panel">
+                <button class="close-modal-btn" id="btn-close-modal" aria-label="Close Wizard">
+                    <i data-lucide="x"></i>
+                </button>
+
+                <!-- Steps Progress Bar -->
+                <div class="wizard-header">
+                    <h2 style="font-size: 1.8rem; margin-bottom: 24px;">Configure Your <span id="modal-car-name">Rental</span></h2>
+                    
+                    <div class="wizard-steps">
+                        <div class="wizard-step-progress" id="step-progress-indicator"></div>
+                        <div class="step-node active" data-step="1">
+                            <div class="step-circle">1</div>
+                            <span class="step-label">Showcase</span>
+                        </div>
+                        <div class="step-node" data-step="2">
+                            <div class="step-circle">2</div>
+                            <span class="step-label">Parameters</span>
+                        </div>
+                        <div class="step-node" data-step="3">
+                            <div class="step-circle">3</div>
+                            <span class="step-label">Payment</span>
+                        </div>
+                        <div class="step-node" data-step="4">
+                            <div class="step-circle">4</div>
+                            <span class="step-label">Receipt</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 1 Content: Showcase & Verify -->
+                <div class="wizard-panel active" id="wizard-panel-1">
+                    <div class="car-review-grid">
+                        <div class="car-showcase-box">
+                            <div class="live-badge" style="position: absolute; top: 16px; left: 16px;">
+                                <span class="pulse-dot"></span> Direct Availability Verified
+                            </div>
+                            <img src="" alt="Selected vehicle image" id="modal-car-image">
+                        </div>
+                        <div>
+                            <h3 style="font-size: 1.4rem; margin-bottom: 8px;" id="modal-car-title">Car Model Name</h3>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;" id="modal-car-desc">Spacious and high performance premium design.</p>
+                            
+                            <div class="review-specs-list">
+                                <div class="review-spec-card">
+                                    <i data-lucide="gauge"></i>
+                                    <div class="review-spec-info">
+                                        <h5>Speed / Power</h5>
+                                        <span id="modal-spec-speed">320 km/h</span>
+                                    </div>
+                                </div>
+                                <div class="review-spec-card">
+                                    <i data-lucide="users"></i>
+                                    <div class="review-spec-info">
+                                        <h5>Capacity</h5>
+                                        <span id="modal-spec-seats">4 Seats</span>
+                                    </div>
+                                </div>
+                                <div class="review-spec-card">
+                                    <i data-lucide="zap"></i>
+                                    <div class="review-spec-info">
+                                        <h5>Energy / Engine</h5>
+                                        <span id="modal-spec-fuel">Electric</span>
+                                    </div>
+                                </div>
+                                <div class="review-spec-card">
+                                    <i data-lucide="cog"></i>
+                                    <div class="review-spec-info">
+                                        <h5>Gearbox</h5>
+                                        <span id="modal-spec-transmission">Automatic</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2 Content: Details, Add-ons & Live Calculation -->
+                <div class="wizard-panel" id="wizard-panel-2">
+                    <div class="car-review-grid" style="grid-template-columns: 1.1fr 0.9fr;">
+                        <!-- Form Settings -->
+                        <div class="settings-form">
+                            <div class="input-group" style="grid-column: span 2;">
+                                <label><i data-lucide="map-pin"></i> Pick-up & Drop-off Location</label>
+                                <select class="input-field" id="modal-pickup-location">
+                                    <option value="airport">International Airport Terminals</option>
+                                    <option value="downtown">Downtown Corporate Hub</option>
+                                    <option value="beach">Veloce Beach Resort Club</option>
+                                    <option value="hotel">Central Station Grand Hotel</option>
+                                </select>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label><i data-lucide="calendar"></i> Pick-up Date</label>
+                                <input type="date" class="input-field" id="modal-pickup-date">
+                            </div>
+                            <div class="input-group">
+                                <label><i data-lucide="calendar"></i> Drop-off Date</label>
+                                <input type="date" class="input-field" id="modal-dropoff-date">
+                            </div>
+
+                            <div class="input-group">
+                                <label><i data-lucide="user-check"></i> Driver's Age</label>
+                                <select class="input-field" id="modal-driver-age">
+                                    <option value="standard">25 years or older</option>
+                                    <option value="young">21 to 24 years (+ $25/day surcharge)</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label><i data-lucide="shield-check"></i> Coverage / Insurance</label>
+                                <select class="input-field" id="modal-insurance-tier">
+                                    <option value="basic">Basic Liability (Included)</option>
+                                    <option value="premium">Premium Full Protection (+ $35/day)</option>
+                                    <option value="ultra">Ultra Zero-Deductible (+ $55/day)</option>
+                                </select>
+                            </div>
+
+                            <!-- Custom Addons -->
+                            <div style="grid-column: span 2; margin-top: 16px;">
+                                <h4 style="font-size: 1rem; margin-bottom: 12px;">Optional Scenario Add-ons</h4>
+                                <div class="addons-grid">
+                                    <div class="addon-card" data-addon="gps">
+                                        <div class="addon-info">
+                                            <i data-lucide="map"></i>
+                                            <div class="addon-details">
+                                                <h4>Satellite GPS</h4>
+                                                <p>Pre-programmed dashboard nav</p>
+                                            </div>
+                                        </div>
+                                        <span class="addon-price">+$15/day</span>
+                                    </div>
+                                    <div class="addon-card" data-addon="seat">
+                                        <div class="addon-info">
+                                            <i data-lucide="baby"></i>
+                                            <div class="addon-details">
+                                                <h4>Infant / Child Seat</h4>
+                                                <p>Safety verified harnesses</p>
+                                            </div>
+                                        </div>
+                                        <span class="addon-price">+$10/day</span>
+                                    </div>
+                                    <div class="addon-card" data-addon="driver">
+                                        <div class="addon-info">
+                                            <i data-lucide="users"></i>
+                                            <div class="addon-details">
+                                                <h4>Additional Driver</h4>
+                                                <p>Approve double driver insurance</p>
+                                            </div>
+                                        </div>
+                                        <span class="addon-price">+$20/day</span>
+                                    </div>
+                                    <div class="addon-card" data-addon="assist">
+                                        <div class="addon-info">
+                                            <i data-lucide="wrench"></i>
+                                            <div class="addon-details">
+                                                <h4>Roadside Assistance</h4>
+                                                <p>24/7 instant replacement towing</p>
+                                            </div>
+                                        </div>
+                                        <span class="addon-price">+$8/day</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sticky Estimation Sidebar -->
+                        <div>
+                            <div class="price-estimation-card glass-panel">
+                                <h3 class="estimation-title">Real-Time Estimator</h3>
+                                <div class="estimation-item">
+                                    <span>Base Car Rate:</span>
+                                    <span id="est-base-price">$0.00</span>
+                                </div>
+                                <div class="estimation-item">
+                                    <span>Rental Duration:</span>
+                                    <span id="est-days">0 days</span>
+                                </div>
+                                <div class="estimation-item" id="est-young-fee-row" style="display: none;">
+                                    <span>Young Driver Fee:</span>
+                                    <span id="est-young-fee">$0.00</span>
+                                </div>
+                                <div class="estimation-item" id="est-insurance-row">
+                                    <span>Selected Coverage:</span>
+                                    <span id="est-insurance">$0.00</span>
+                                </div>
+                                <div class="estimation-item" id="est-addons-row">
+                                    <span>Custom Add-ons:</span>
+                                    <span id="est-addons">$0.00</span>
+                                </div>
+                                <div class="estimation-item">
+                                    <span>Tax / VAT (15%):</span>
+                                    <span id="est-tax">$0.00</span>
+                                </div>
+                                <div class="estimation-item grand-total">
+                                    <span>Grand Total:</span>
+                                    <span id="est-grand-total" style="color: var(--primary);">$0.00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3 Content: Interactive Checkout -->
+                <div class="wizard-panel" id="wizard-panel-3">
+                    <div class="checkout-wrapper">
+                        <!-- 3D Flipping Card Visualizer -->
+                        <div>
+                            <div class="credit-card-scene">
+                                <div class="credit-card-3d" id="credit-card-visual">
+                                    <!-- Card Front Face -->
+                                    <div class="card-face">
+                                        <div class="flex-between">
+                                            <div class="card-chip"></div>
+                                            <div style="font-weight: 800; font-size: 1.1rem; font-style: italic;">VELOCECARD</div>
+                                        </div>
+                                        <div class="card-number-display" id="cc-card-number-disp">•••• •••• •••• ••••</div>
+                                        <div class="card-meta-row">
+                                            <div>
+                                                <div class="card-holder-label">Card Holder</div>
+                                                <div class="card-holder-val" id="cc-card-holder-disp">VALID NAME</div>
+                                            </div>
+                                            <div>
+                                                <div class="card-expiry-label">Expires</div>
+                                                <div class="card-expiry-val" id="cc-card-expiry-disp">MM/YY</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Card Back Face -->
+                                    <div class="card-face card-face-back">
+                                        <div class="card-stripe"></div>
+                                        <div>
+                                            <div style="text-align: right; font-size: 0.65rem; color: rgba(255,255,255,0.6); margin-bottom: 2px;">CVV Signature</div>
+                                            <div class="card-signature-box">
+                                                <span id="cc-card-cvv-disp">•••</span>
+                                            </div>
+                                        </div>
+                                        <div style="font-size: 0.6rem; opacity: 0.5; text-align: center;">This simulates a premium secure verification portal.</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Inputs Form -->
+                        <div class="settings-form" style="gap: 16px;">
+                            <div class="input-group" style="grid-column: span 2;">
+                                <label><i data-lucide="user"></i> Cardholder Full Name</label>
+                                <input type="text" class="input-field" id="cc-card-holder-input" placeholder="e.g. John Doe" maxlength="22" required>
+                            </div>
+                            <div class="input-group" style="grid-column: span 2;">
+                                <label><i data-lucide="credit-card"></i> Card Number</label>
+                                <input type="text" class="input-field" id="cc-card-number-input" placeholder="4111 2222 3333 4444" maxlength="19" required>
+                            </div>
+                            <div class="input-group">
+                                <label><i data-lucide="calendar"></i> Expiry Date</label>
+                                <input type="text" class="input-field" id="cc-card-expiry-input" placeholder="MM/YY" maxlength="5" required>
+                            </div>
+                            <div class="input-group">
+                                <label><i data-lucide="lock"></i> CVV Security Code</label>
+                                <input type="text" class="input-field" id="cc-card-cvv-input" placeholder="123" maxlength="4" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4 Content: Digital Receipt & Timer -->
+                <div class="wizard-panel" id="wizard-panel-4">
+                    <div class="receipt-wrapper">
+                        <div class="success-icon-container">
+                            <i data-lucide="check-circle-2"></i>
+                        </div>
+                        <h2>Booking Confirmed!</h2>
+                        <div class="success-badge">Rental Reference: #<span id="receipt-ref-code">V-872A4</span></div>
+                        <p style="color: var(--text-secondary); font-size: 0.95rem;">Your order transaction was verified and finalized. Below is your generated digital scenario ticket receipt.</p>
+                        
+                        <div class="digital-receipt-box glass-panel">
+                            <h3 class="receipt-title"><i data-lucide="file-text" style="vertical-align: middle; margin-right: 8px;"></i> Veloce Scenario Receipt</h3>
+                            <div class="receipt-field">
+                                <span>Vehicle Selected:</span>
+                                <strong id="receipt-car-name">Porsche GT3 RS</strong>
+                            </div>
+                            <div class="receipt-field">
+                                <span>Pickup Terminal:</span>
+                                <strong id="receipt-pickup-location">International Airport Terminal</strong>
+                            </div>
+                            <div class="receipt-field">
+                                <span>Pick-up Date:</span>
+                                <strong id="receipt-pickup-date">2026-05-25</strong>
+                            </div>
+                            <div class="receipt-field">
+                                <span>Rental Duration:</span>
+                                <strong id="receipt-duration">3 Days</strong>
+                            </div>
+                            <div class="receipt-field" style="border-top: 1px dashed var(--border-subtle); padding-top: 8px; margin-top: 8px;">
+                                <span>Total Paid Amount:</span>
+                                <strong style="color: var(--success); font-size: 1.1rem;" id="receipt-grand-total">$1,023.50</strong>
+                            </div>
+                            
+                            <div class="receipt-barcode"></div>
+                        </div>
+
+                        <div class="countdown-box" style="justify-content: center; font-size: 0.95rem; gap: 8px; color: var(--primary);">
+                            <i data-lucide="hourglass"></i> Prep countdown: Your car will be ready in <strong id="receipt-countdown">00:05:00</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modal Navigation Footer -->
+                <div class="wizard-footer">
+                    <button class="btn btn-secondary" id="btn-wizard-back" style="visibility: hidden;">
+                        <i data-lucide="arrow-left"></i> Previous Step
+                    </button>
+                    <button class="btn btn-primary" id="btn-wizard-next">
+                        Next Step <i data-lucide="arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customer Dashboard Section -->
+        <section class="section-padding" id="dashboard" style="background: var(--bg-tertiary);">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Your Interactive <span>Rental</span> Dashboard</h2>
+                    <p>Track your active bookings, view digital keys, manage rental agreements, and cancel existing simulations dynamically.</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Dynamic Rental Dashboard Content -->
+                    <div id="dashboard-bookings-container">
+                        <!-- Standard Empty State -->
+                        <div class="dashboard-empty glass-panel">
+                            <i data-lucide="car"></i>
+                            <h3 style="font-size: 1.25rem; margin-top: 16px;">No Active Bookings Found</h3>
+                            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 24px; max-width: 420px; margin-left: auto; margin-right: auto;">
+                                You currently don't have any simulated vehicles reserved. Select a signature vehicle from our live fleet browser to schedule an order.
+                            </p>
+                            <a href="#fleet" class="btn btn-primary" onclick="navigateToSection('fleet')">Browse Live Fleet</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials & Reviews Section -->
+        <section class="section-padding" id="reviews">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Real Customers, <span>Real</span> Experiences</h2>
+                    <p>Veloce is backed by 5-star customer feedback globally. Submit your rating or read active user case scenarios.</p>
+                </div>
+
+                <div class="reviews-dashboard">
+                    <!-- Left: Average rating & Write review card -->
+                    <div style="display: flex; flex-direction: column; gap: 24px;">
+                        <div class="reviews-summary-card glass-panel">
+                            <h4 style="font-size: 1.2rem; margin-bottom: 8px;">Customer Satisfaction Score</h4>
+                            <div class="average-score" id="reviews-avg-score">4.8</div>
+                            <div class="average-stars" id="reviews-avg-stars">
+                                <!-- Populated by Javascript -->
+                            </div>
+                            <div class="score-text" id="reviews-total-count">Based on 128 verified customer reviews</div>
+                        </div>
+
+                        <div class="reviews-write-card glass-panel">
+                            <h4 style="font-size: 1.1rem; margin-bottom: 16px;">Write a Review</h4>
+                            <form id="form-submit-review">
+                                <div class="input-group" style="margin-bottom: 12px;">
+                                    <label>Your Name</label>
+                                    <input type="text" class="input-field" id="review-name-input" placeholder="e.g. Alexis Rivera" required>
+                                </div>
+                                <div class="input-group" style="margin-bottom: 16px;">
+                                    <label>Select Rating</label>
+                                    <div class="stars-rating-selector" id="review-stars-selector">
+                                        <i data-lucide="star" class="star-option selected" data-value="1"></i>
+                                        <i data-lucide="star" class="star-option selected" data-value="2"></i>
+                                        <i data-lucide="star" class="star-option selected" data-value="3"></i>
+                                        <i data-lucide="star" class="star-option selected" data-value="4"></i>
+                                        <i data-lucide="star" class="star-option selected" data-value="5"></i>
+                                    </div>
+                                </div>
+                                <div class="input-group" style="margin-bottom: 20px;">
+                                    <label>Your Rental Scenario Review</label>
+                                    <textarea class="input-field" id="review-text-input" placeholder="How did Veloce enhance your travel scenario?" style="height: 100px; padding: 12px 16px; resize: none;" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="width: 100%;">Post Review <i data-lucide="message-square"></i></button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Right: Reviews Scroll List -->
+                    <div class="reviews-list-container" id="reviews-scroll-list">
+                        <!-- Loaded from Javascript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Simulated Floating FAQ Chatbot Trigger Button -->
+    <button class="chatbot-trigger" id="chatbot-trigger-btn" aria-label="Open support bot">
+        <i data-lucide="message-circle"></i>
+    </button>
+
+    <!-- Support Chatbot Glass Panel -->
+    <div class="chatbot-panel glass-panel" id="chatbot-window">
+        <div class="chatbot-header">
+            <div class="chatbot-botinfo">
+                <div class="chatbot-botavatar">
+                    <i data-lucide="bot"></i>
+                </div>
+                <div>
+                    <h4 style="font-size: 0.95rem; font-weight: 700; color: #fff;">Veloce Bot</h4>
+                    <span class="chatbot-status">Active Assistant</span>
+                </div>
+            </div>
+            <button class="chatbot-close" id="chatbot-close-btn" style="background: none; color: #fff;">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <!-- Scrollable Messages Container -->
+        <div class="chatbot-messages" id="chatbot-messages-container">
+            <!-- Messages are pushed dynamically -->
+        </div>
+
+        <!-- FAQ clickable quick pills -->
+        <div class="chatbot-faqs" id="chatbot-faq-quickpills">
+            <button class="faq-pill" data-faq="age">Driver Age Rules?</button>
+            <button class="faq-pill" data-faq="insurance">Insurance Coverage?</button>
+            <button class="faq-pill" data-faq="cancel">Cancellation Policy?</button>
+            <button class="faq-pill" data-faq="deposit">Security Deposit?</button>
+        </div>
+
+        <!-- Input Area -->
+        <form class="chatbot-inputarea" id="chatbot-input-form">
+            <input type="text" id="chatbot-user-msg" placeholder="Type a message to VeloceBot..." required autocomplete="off">
+            <button type="submit" class="chatbot-sendbtn" aria-label="Send message">
+                <i data-lucide="send"></i>
+            </button>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container grid-4">
+            <div class="footer-brand">
+                <h3><i data-lucide="zap"></i><span>VELOCE</span> RENTALS</h3>
+                <p>Redefining luxury travel simulations with next-generation vehicular fleets and glassmorphic dashboards.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+                    <a href="#" class="social-link" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                    <a href="#" class="social-link" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Browse Cars</h4>
+                <ul>
+                    <li><a href="#fleet" onclick="navigateToSection('fleet')">Performance Sports</a></li>
+                    <li><a href="#fleet" onclick="navigateToSection('fleet')">Premium SUVs</a></li>
+                    <li><a href="#fleet" onclick="navigateToSection('fleet')">Sustainable EVs</a></li>
+                    <li><a href="#fleet" onclick="navigateToSection('fleet')">Executive Luxury</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#" onclick="openChatWithFAQ('age')">Age Policies</a></li>
+                    <li><a href="#" onclick="openChatWithFAQ('insurance')">Insurance Coverages</a></li>
+                    <li><a href="#" onclick="openChatWithFAQ('deposit')">Security Deposits</a></li>
+                    <li><a href="#" onclick="openChatWithFAQ('cancel')">Refund Policies</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-newsletter">
+                <h4>Stay Updated</h4>
+                <p>Subscribe to receive notifications about new vehicles and flash scenarios.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed to Veloce newsletter! (Simulated)');">
+                    <input type="email" class="input-field" placeholder="Enter email address" required>
+                    <button type="submit" class="btn btn-primary" style="padding: 0 16px;"><i data-lucide="send"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Veloce Rentals LLC. Constructed with premium HTML/CSS/JS glassmorphism modules.</p>
+        </div>
+    </footer>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Core Application Logic Javascript -->
+    <script src="app.js"></script>
+
+</body>
+</html>
